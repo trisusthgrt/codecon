@@ -58,3 +58,9 @@ The backend tests use temporary loopback ports. The frontend tests mock the exec
 Run `npm start` from `backend/` for the Socket.IO service. Set `PORT` when your host assigns a port. Set `REACT_APP_BACKEND_URL` to the backend's public URL before building the frontend. When the frontend is hosted separately, configure its static host to serve `index.html` for `/editor/:roomId` links. To serve the frontend from Express, set `FRONTEND_BUILD_DIR` to the built frontend directory. Express defaults to `backend/build`.
 
 Room drafts are held in memory by a single backend process until the last peer leaves. Room IDs act as invite links. The browser sends execution requests directly to Wandbox, so execution availability depends on that service.
+
+### Render deployment history in GitHub
+
+The [Render deployment status workflow](.github/workflows/render-deployment.yml) tracks the current CodeCon Render service. It creates a GitHub deployment under **Render Production** for `main` and reports success when Render marks that exact commit live.
+
+Create a Render API key with **Deploys → Read** access and add it in GitHub under **Settings → Secrets and variables → Actions** as the repository secret `RENDER_API_KEY`. In Render, use **Auto-Deploy → On Commit** so Render starts the deployment while GitHub Actions waits for its result. For a different Render service, update the service ID and environment URL in the workflow.
