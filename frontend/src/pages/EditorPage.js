@@ -307,7 +307,7 @@ const RoomEditor = ({ roomId }) => {
 
       if (response.data && response.data.run) {
         const { stdout, stderr, code: exitCode } = response.data.run;
-        const hasError = Boolean(stderr) || (exitCode !== undefined && exitCode !== 0);
+        const hasError = exitCode === undefined ? Boolean(stderr) : exitCode !== 0;
         const text = stdout && stderr ? `${stdout}\n${stderr}` : stderr || stdout || '';
         setOutput(text || 'Program finished with no output.');
         setOutputState(hasError ? 'error' : 'success');

@@ -154,6 +154,26 @@
   background: var(--lang-php-bg);
   color: var(--lang-php-fg);
 }
+.lang-badge--c {
+  background: var(--lang-c-bg);
+  color: var(--lang-c-fg);
+}
+.lang-badge--cpp {
+  background: var(--lang-cpp-bg);
+  color: var(--lang-cpp-fg);
+}
+.lang-badge--go {
+  background: var(--lang-go-bg);
+  color: var(--lang-go-fg);
+}
+.lang-badge--rust {
+  background: var(--lang-rust-bg);
+  color: var(--lang-rust-fg);
+}
+.lang-badge--sql {
+  background: var(--lang-sql-bg);
+  color: var(--lang-sql-fg);
+}
 
 /* =========================================================
    HOME — Architectural Workspace Launcher

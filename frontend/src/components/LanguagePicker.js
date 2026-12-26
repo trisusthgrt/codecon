@@ -25,6 +25,10 @@ const LanguagePicker = ({ value, onChange }) => {
   }, [value, open]);
 
   useEffect(() => {
+    if (open) listRef.current?.children[activeIndex]?.scrollIntoView?.({ block: 'nearest' });
+  }, [activeIndex, open]);
+
+  useEffect(() => {
     if (!open) return;
 
     const handlePointerDown = (event) => {

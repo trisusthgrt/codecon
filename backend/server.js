@@ -15,7 +15,10 @@ app.use((req, res, next) => {
 
 const userSocketMap = {};
 const roomDocuments = new Map();
-const languages = new Set(['javascript', 'typescript', 'python', 'java', 'csharp', 'php']);
+const languages = new Set([
+    'javascript', 'typescript', 'python', 'java', 'csharp', 'php',
+    'c', 'cpp', 'go', 'rust', 'sql',
+]);
 function getAllConnectedClients(roomId) {
     // Map
     return Array.from(io.sockets.adapter.rooms.get(roomId) || []).map(

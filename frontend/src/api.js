@@ -1,15 +1,7 @@
 import axios from "axios";
+import { getLanguageMeta } from "./constants";
 
 const WANDBOX_URL = "https://wandbox.org/api/compile.json";
-
-const WANDBOX_COMPILERS = {
-  javascript: "nodejs-18.20.4",
-  typescript: "typescript-5.6.2",
-  python: "cpython-3.10.22",
-  java: "openjdk-jdk-21+35",
-  csharp: "mono-6.12.0.199",
-  php: "php-8.2.24",
-};
 
 const prepareSource = (language, sourceCode) => {
   if (language === "java") {
@@ -23,21 +15,20 @@ const prepareSource = (language, sourceCode) => {
 const normalizeOutput = (value) => (typeof value === "string" ? value : "");
 
 export const executeCode = async (language, sourceCode) => {
-  const compiler = WANDBOX_COMPILERS[language];
-  if (!compiler) {
-    const error = new Error(`Unsupported language: ${language}`);
-    throw error;
+  const meta = getLanguageMeta(language);
+  if (meta.id !== language) {
+    throw new Error(`Unsupported language: ${language}`);
   }
 
   try {
     const response = await axios.post(
       WANDBOX_URL,
       {
-        compiler,
+        compiler: meta.compiler,
         code: prepareSource(language, sourceCode),
         stdin: "",
       },
-      { timeout: 45000 }
+      { timeout: meta.timeoutMs ?? 45000 }
     );
 
     const result = response.data || {};
@@ -50,12 +41,10 @@ export const executeCode = async (language, sourceCode) => {
     const stderr = [compilerError, programError, signal && `Signal: ${signal}`]
       .filter(Boolean)
       .join("\n");
-    const parsedStatus = Number(result.status);
-    const exitCode = Number.isFinite(parsedStatus)
-      ? parsedStatus
-      : stderr
-      ? 1
-      : 0;
+    let exitCode = Number(result.status ?? NaN);
+    if (signal || !Number.isInteger(exitCode)) {
+      exitCode = stderr ? 1 : 0;
+    }
 
     return {
       data: {
@@ -68,9 +57,12 @@ export const executeCode = async (language, sourceCode) => {
       },
     };
   } catch (error) {
-    const remoteMessage =
-      (typeof error?.response?.data === "string" && error.response.data) ||
-      error?.response?.data?.message;
+    const timedOut =
+      error.code === "ECONNABORTED" || error.code === "ETIMEDOUT" || error.response?.status === 504;
+    const remoteMessage = timedOut
+      ? "Wandbox did not return a result in time. Try running the code again."
+      : (typeof error.response?.data === "string" && error.response.data) ||
+        error.response?.data?.message;
     const wrapped = new Error(
       remoteMessage || error.message || "Unable to execute code right now."
     );
