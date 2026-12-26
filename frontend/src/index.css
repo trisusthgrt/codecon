@@ -1,75 +1,208 @@
 /* =========================================================
-   CodeCon Design System — Tokens, Reset & Base Primitives
+   CodeCon Design System — Production Neutral Tokens
+   Default: Matte Carbon Dark (GitHub Dark / Zed inspired)
+   Alternate: Daylight Light ([data-theme="light"])
    ========================================================= */
 
-:root {
+:root,
+[data-theme='dark'] {
   color-scheme: dark;
 
-  /* Surface hierarchy */
-  --bg-void: #09090b;
-  --bg-editor: #0c0d11;
-  --bg-surface: #111217;
-  --bg-elevated: #171921;
-  --bg-overlay: #1e212b;
-  --bg-hover: rgba(255, 255, 255, 0.055);
-  --bg-active: rgba(255, 255, 255, 0.09);
+  /* Surface hierarchy (matte neutral carbon, solid borders) */
+  --bg-canvas: #0f1115;
+  --bg-workbench: #14171c;
+  --bg-panel: #181b21;
+  --bg-elevated: #1e222a;
+  --bg-input: #0f1115;
+  --bg-hover: #232832;
+  --bg-active: #2a303c;
+  --bg-console: #111419;
 
-  /* Borders */
-  --border-subtle: rgba(255, 255, 255, 0.07);
-  --border-default: rgba(255, 255, 255, 0.12);
-  --border-strong: rgba(255, 255, 255, 0.22);
+  /* Solid crisp hairline borders */
+  --border-subtle: #242933;
+  --border-default: #303642;
+  --border-strong: #414957;
 
-  /* Typography colors (all WCAG AA compliant on dark surfaces) */
-  --text-primary: #f4f4f6;
-  --text-secondary: #b1b1bc;
-  --text-muted: #8a8a98;
+  /* Calibrated typography inks (WCAG AA compliant) */
+  --text-primary: #e6edf3;
+  --text-secondary: #a5b0be;
+  --text-muted: #7f8998;
 
-  /* Brand accent — Precision Emerald */
-  --accent: #34d399;
-  --accent-hover: #22c58b;
-  --accent-active: #10b981;
-  --accent-soft: rgba(52, 211, 153, 0.12);
-  --accent-soft-hover: rgba(52, 211, 153, 0.18);
-  --accent-border: rgba(52, 211, 153, 0.34);
-  --accent-ink: #041f15;
+  /* Brand mark */
+  --brand-mark-bg: #21262d;
+  --brand-mark-fg: #e6edf3;
 
-  /* Semantic states */
-  --danger: #f87171;
-  --danger-soft: rgba(248, 113, 113, 0.12);
-  --danger-border: rgba(248, 113, 113, 0.3);
-  --warning: #fbbf24;
-  --warning-soft: rgba(251, 191, 36, 0.12);
-  --info: #60a5fa;
-  --info-soft: rgba(96, 165, 250, 0.12);
+  /* Engineering blue — navigation, focus, selection, active tabs */
+  --accent-primary: #2f81f7;
+  --accent-primary-hover: #4493f8;
+  --accent-primary-soft: rgba(47, 129, 247, 0.12);
+  --accent-primary-border: rgba(47, 129, 247, 0.36);
+  --accent-primary-ink: #ffffff;
 
-  /* Typography families */
+  /* Production green — Run CTA & live presence strictly */
+  --action-run-bg: #238636;
+  --action-run-hover: #2ea043;
+  --action-run-border: rgba(240, 246, 252, 0.12);
+  --action-run-ink: #ffffff;
+
+  /* Semantic statuses */
+  --success: #3fb950;
+  --success-soft: rgba(46, 160, 67, 0.12);
+  --success-border: rgba(46, 160, 67, 0.32);
+
+  --danger: #f85149;
+  --danger-soft: rgba(248, 81, 73, 0.1);
+  --danger-border: rgba(248, 81, 73, 0.32);
+
+  --warning: #d29922;
+  --warning-soft: rgba(210, 153, 34, 0.12);
+  --warning-border: rgba(210, 153, 34, 0.32);
+
+  --info: #58a6ff;
+  --info-soft: rgba(56, 139, 253, 0.12);
+  --info-border: rgba(56, 139, 253, 0.32);
+
+  /* Syntax colors (GitHub Dark Default calibrated) */
+  --syn-keyword: #ff7b72;
+  --syn-def: #d2a8ff;
+  --syn-string: #a5d6ff;
+  --syn-number: #79c0ff;
+  --syn-comment: #8b949e;
+  --syn-property: #79c0ff;
+  --syn-operator: #ff7b72;
+  --syn-variable: #e6edf3;
+  --syn-type: #ffa657;
+  --syn-gutter-num: #636c76;
+  --syn-active-line: rgba(110, 118, 129, 0.1);
+  --syn-selection: rgba(47, 129, 247, 0.28);
+  --syn-match-bg: rgba(47, 129, 247, 0.22);
+
+  /* Language badge tokens */
+  --lang-js-bg: rgba(210, 153, 34, 0.14);
+  --lang-js-fg: #e3b341;
+  --lang-ts-bg: rgba(47, 129, 247, 0.14);
+  --lang-ts-fg: #58a6ff;
+  --lang-py-bg: rgba(57, 197, 207, 0.14);
+  --lang-py-fg: #56d4dd;
+  --lang-java-bg: rgba(219, 109, 40, 0.14);
+  --lang-java-fg: #f0883e;
+  --lang-cs-bg: rgba(163, 113, 247, 0.14);
+  --lang-cs-fg: #bc8cff;
+  --lang-php-bg: rgba(110, 118, 209, 0.16);
+  --lang-php-fg: #9aa4f8;
+
+  /* Typography */
   --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
-    Oxygen, Ubuntu, Cantarell, sans-serif;
-  --font-mono: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', ui-monospace,
-    SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    'Helvetica Neue', Arial, sans-serif;
+  --font-mono: 'JetBrains Mono', 'Cascadia Code', ui-monospace, SFMono-Regular,
+    Menlo, Monaco, Consolas, monospace;
 
   /* Radii */
-  --radius-xs: 5px;
-  --radius-sm: 7px;
-  --radius-md: 10px;
-  --radius-lg: 14px;
-  --radius-xl: 18px;
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
   --radius-full: 9999px;
 
-  /* Shadows */
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.45);
-  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45), 0 0 0 1px var(--border-subtle);
-  --shadow-lg: 0 24px 64px rgba(0, 0, 0, 0.6), 0 0 0 1px var(--border-subtle);
-  --shadow-glow: 0 0 0 1px var(--accent-border), 0 8px 24px rgba(52, 211, 153, 0.16);
+  /* Disciplined flat elevation */
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.42);
+  --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.5);
 
   /* Scrollbars */
-  --scrollbar-thumb: rgba(255, 255, 255, 0.24);
+  --scrollbar-thumb: rgba(139, 148, 158, 0.36);
   --scrollbar-track: transparent;
 
   /* Motion */
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --transition-fast: 140ms var(--ease-out);
-  --transition-med: 220ms var(--ease-out);
+  --ease-out: cubic-bezier(0.2, 0, 0, 1);
+  --transition-fast: 120ms var(--ease-out);
+  --transition-med: 200ms var(--ease-out);
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+
+  --bg-canvas: #f6f8fa;
+  --bg-workbench: #ffffff;
+  --bg-panel: #f6f8fa;
+  --bg-elevated: #ffffff;
+  --bg-input: #ffffff;
+  --bg-hover: #eaeef2;
+  --bg-active: #e1e6ec;
+  --bg-console: #fafbfc;
+
+  --border-subtle: #e1e4e8;
+  --border-default: #d0d7de;
+  --border-strong: #afb8c1;
+
+  --text-primary: #1f2328;
+  --text-secondary: #4d5560;
+  --text-muted: #656d76;
+
+  --brand-mark-bg: #1f2328;
+  --brand-mark-fg: #ffffff;
+
+  --accent-primary: #0969da;
+  --accent-primary-hover: #0550ae;
+  --accent-primary-soft: rgba(9, 105, 218, 0.08);
+  --accent-primary-border: rgba(9, 105, 218, 0.32);
+  --accent-primary-ink: #ffffff;
+
+  --action-run-bg: #1a7f37;
+  --action-run-hover: #116329;
+  --action-run-border: rgba(31, 35, 40, 0.14);
+  --action-run-ink: #ffffff;
+
+  --success: #1a7f37;
+  --success-soft: rgba(26, 127, 55, 0.09);
+  --success-border: rgba(26, 127, 55, 0.28);
+
+  --danger: #cf222e;
+  --danger-soft: rgba(207, 34, 46, 0.08);
+  --danger-border: rgba(207, 34, 46, 0.28);
+
+  --warning: #9a6700;
+  --warning-soft: rgba(154, 103, 0, 0.1);
+  --warning-border: rgba(154, 103, 0, 0.28);
+
+  --info: #0969da;
+  --info-soft: rgba(9, 105, 218, 0.08);
+  --info-border: rgba(9, 105, 218, 0.28);
+
+  /* Syntax colors (GitHub Light Default calibrated) */
+  --syn-keyword: #cf222e;
+  --syn-def: #8250df;
+  --syn-string: #0a3069;
+  --syn-number: #0550ae;
+  --syn-comment: #6e7781;
+  --syn-property: #0550ae;
+  --syn-operator: #cf222e;
+  --syn-variable: #1f2328;
+  --syn-type: #953800;
+  --syn-gutter-num: #8c959f;
+  --syn-active-line: rgba(234, 238, 242, 0.65);
+  --syn-selection: rgba(9, 105, 218, 0.18);
+  --syn-match-bg: rgba(9, 105, 218, 0.16);
+
+  --lang-js-bg: rgba(154, 103, 0, 0.1);
+  --lang-js-fg: #7d4e00;
+  --lang-ts-bg: rgba(9, 105, 218, 0.1);
+  --lang-ts-fg: #0550ae;
+  --lang-py-bg: rgba(27, 124, 131, 0.1);
+  --lang-py-fg: #0f5c63;
+  --lang-java-bg: rgba(188, 76, 0, 0.1);
+  --lang-java-fg: #953800;
+  --lang-cs-bg: rgba(130, 80, 223, 0.1);
+  --lang-cs-fg: #6639ba;
+  --lang-php-bg: rgba(74, 86, 178, 0.1);
+  --lang-php-fg: #3b4699;
+
+  --shadow-sm: 0 1px 2px rgba(31, 35, 40, 0.06);
+  --shadow-md: 0 4px 14px rgba(31, 35, 40, 0.1);
+  --shadow-lg: 0 12px 32px rgba(31, 35, 40, 0.14);
+
+  --scrollbar-thumb: rgba(101, 109, 118, 0.38);
+  --scrollbar-track: transparent;
 }
 
 *,
@@ -84,7 +217,7 @@ body,
   margin: 0;
   padding: 0;
   min-height: 100%;
-  background-color: var(--bg-void);
+  background-color: var(--bg-canvas);
   color: var(--text-primary);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
@@ -100,18 +233,16 @@ textarea {
   color: inherit;
 }
 
-/* Global accessible focus ring (WCAG 2.4.7 / 1.4.11) */
 :where(a, button, input, select, textarea, summary, [tabindex]):focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--accent-primary);
   outline-offset: 2px;
 }
 
 ::selection {
-  background: rgba(52, 211, 153, 0.28);
-  color: #ffffff;
+  background: var(--syn-selection);
 }
 
-/* Custom Scrollbar — Modern standard with legacy WebKit fallback */
+/* Custom Scrollbars — Standard with WebKit fallback */
 .cc-scroll {
   scrollbar-width: thin;
   scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
@@ -137,7 +268,6 @@ textarea {
   }
 }
 
-/* Visually hidden helper for screen readers */
 .visually-hidden:where(:not(:focus-within, :active)) {
   position: absolute !important;
   clip-path: inset(50%) !important;
@@ -150,7 +280,6 @@ textarea {
   white-space: nowrap !important;
 }
 
-/* Icon baseline */
 .cc-icon {
   flex-shrink: 0;
   display: inline-block;
@@ -167,7 +296,6 @@ textarea {
   animation: cc-spin 0.85s linear infinite;
 }
 
-/* Reduced motion respect */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -179,9 +307,8 @@ textarea {
   }
 }
 
-/* High contrast / Forced Colors Mode support */
 @media (forced-colors: active) {
-  :where(button, input, .home-card, .ide-dropdown, .lang-badge) {
+  :where(button, input, .home-card, .lang-picker__menu, .lang-badge) {
     border: 1px solid ButtonText;
   }
 }

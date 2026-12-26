@@ -5,29 +5,40 @@ import { useNavigate, useSearchParams } from 'react-router-dom';
 import {
   BrandMark,
   ArrowRightIcon,
-  PlusIcon,
-  HashIcon,
-  UserIcon,
   ClipboardIcon,
   ShuffleIcon,
-  UsersIcon,
-  TerminalIcon,
-  ZapIcon,
-  AlertCircleIcon,
+  CopyIcon,
   CheckIcon,
-  CodeIcon,
+  AlertCircleIcon,
+  SunIcon,
+  MoonIcon,
+  HistoryIcon,
+  XIcon,
+  LanguageBadge,
 } from '../components/Icons';
-import { getAvatarStyle, getInitials } from '../utils/avatar';
+import { useTheme } from '../components/ThemeContext';
+import { LANGUAGE_META, getLanguageMeta } from '../constants';
+import {
+  getRecentRooms,
+  removeRecentRoom,
+  formatRelativeTime,
+} from '../utils/recentRooms';
 
 const USERNAME_STORAGE_KEY = 'codecon:username';
 
 const Home = () => {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
+  const { theme, toggleTheme } = useTheme();
   const usernameInputRef = useRef(null);
   const roomInputRef = useRef(null);
 
-  const [roomId, setRoomId] = useState(() => searchParams.get('room') || '');
+  const inviteRoom = searchParams.get('room') || '';
+
+  const [mode, setMode] = useState(inviteRoom ? 'join' : 'join'); // 'join' | 'create'
+  const [roomId, setRoomId] = useState(inviteRoom);
+  const [newRoomId, setNewRoomId] = useState(() => uuidV4());
+  const [selectedLang, setSelectedLang] = useState('javascript');
   const [username, setUsername] = useState(() => {
     try {
       return localStorage.getItem(USERNAME_STORAGE_KEY) || '';
@@ -37,72 +48,50 @@ const Home = () => {
   });
   const [touched, setTouched] = useState({ roomId: false, username: false });
   const [submitted, setSubmitted] = useState(false);
-  const [justGenerated, setJustGenerated] = useState(false);
+  const [copiedNewId, setCopiedNewId] = useState(false);
+  const [recentRooms, setRecentRooms] = useState(() => getRecentRooms());
 
   useEffect(() => {
-    document.title = 'CodeCon — Real-time Collaborative IDE';
-    const inviteRoom = searchParams.get('room');
+    document.title = 'CodeCon — Collaborative Code Editor';
     if (inviteRoom) {
+      setMode('join');
       setRoomId(inviteRoom);
       if (!username) {
         usernameInputRef.current?.focus();
       }
     }
-  }, [searchParams, username]);
+  }, [inviteRoom, username]);
 
   const trimmedRoomId = roomId.trim();
   const trimmedUsername = username.trim();
 
   const roomError =
-    (touched.roomId || submitted) && !trimmedRoomId
-      ? 'Enter or generate a room ID to continue.'
+    mode === 'join' && (touched.roomId || submitted) && !trimmedRoomId
+      ? 'Enter a room ID or switch to New room.'
       : '';
   const usernameError =
     (touched.username || submitted) && !trimmedUsername
-      ? 'Enter your display name so collaborators can recognize you.'
+      ? 'Enter your display name.'
       : '';
 
-  const navigateToRoom = (targetRoomId, targetUsername) => {
+  const enterRoom = (targetRoomId, targetUsername, initialLanguage = null) => {
     try {
       localStorage.setItem(USERNAME_STORAGE_KEY, targetUsername);
     } catch {
-      // Ignore storage quota / privacy mode failures
+      // Ignore storage errors
     }
     navigate(`/editor/${encodeURIComponent(targetRoomId)}`, {
-      state: { username: targetUsername },
+      state: {
+        username: targetUsername,
+        ...(initialLanguage ? { language: initialLanguage } : {}),
+      },
     });
-  };
-
-  const handleGenerateRoomId = () => {
-    const id = uuidV4();
-    setRoomId(id);
-    setTouched((prev) => ({ ...prev, roomId: true }));
-    setJustGenerated(true);
-    setTimeout(() => setJustGenerated(false), 1600);
-    toast.success('New room ID generated');
-    if (!trimmedUsername) {
-      usernameInputRef.current?.focus();
-    }
-  };
-
-  const handleCreateInstantRoom = () => {
-    const id = uuidV4();
-    setRoomId(id);
-    if (!trimmedUsername) {
-      setTouched({ roomId: true, username: true });
-      toast.success('Room created — enter your name to join');
-      usernameInputRef.current?.focus();
-      return;
-    }
-    toast.success('Created a new room');
-    navigateToRoom(id, trimmedUsername);
   };
 
   const handlePasteRoomId = async () => {
     try {
       const text = await navigator.clipboard.readText();
       if (text && text.trim()) {
-        // Accept full invite URLs as well as raw room IDs
         let cleaned = text.trim();
         try {
           const parsed = new URL(cleaned);
@@ -112,7 +101,7 @@ const Home = () => {
             cleaned = parsed.pathname.split('/editor/')[1].split('/')[0];
           }
         } catch {
-          // Not a URL, keep raw ID
+          // Raw room ID
         }
         setRoomId(cleaned);
         setTouched((prev) => ({ ...prev, roomId: true }));
@@ -122,15 +111,32 @@ const Home = () => {
         toast.error('Clipboard is empty');
       }
     } catch {
-      toast.error('Clipboard access denied — paste manually with Ctrl+V');
+      toast.error('Paste manually with Ctrl+V');
       roomInputRef.current?.focus();
+    }
+  };
+
+  const handleRegenerateId = () => {
+    setNewRoomId(uuidV4());
+    setCopiedNewId(false);
+  };
+
+  const handleCopyNewId = async () => {
+    try {
+      await navigator.clipboard.writeText(newRoomId);
+      setCopiedNewId(true);
+      toast.success('Room ID copied');
+      setTimeout(() => setCopiedNewId(false), 1800);
+    } catch {
+      toast.error('Could not copy room ID');
     }
   };
 
   const handleSubmit = (e) => {
     e.preventDefault();
     setSubmitted(true);
-    if (!trimmedRoomId) {
+
+    if (mode === 'join' && !trimmedRoomId) {
       roomInputRef.current?.focus();
       return;
     }
@@ -138,237 +144,261 @@ const Home = () => {
       usernameInputRef.current?.focus();
       return;
     }
-    navigateToRoom(trimmedRoomId, trimmedUsername);
+
+    if (mode === 'create') {
+      enterRoom(newRoomId, trimmedUsername, selectedLang);
+    } else {
+      enterRoom(trimmedRoomId, trimmedUsername);
+    }
   };
 
-  const previewPalette = getAvatarStyle(trimmedUsername || 'You');
-  const previewInitials = trimmedUsername ? getInitials(trimmedUsername) : null;
+  const handleRejoinRecent = (room) => {
+    if (!trimmedUsername) {
+      setMode('join');
+      setRoomId(room.id);
+      setTouched((prev) => ({ ...prev, username: true }));
+      toast('Enter your display name to rejoin');
+      usernameInputRef.current?.focus();
+      return;
+    }
+    enterRoom(room.id, trimmedUsername, room.language);
+  };
+
+  const handleRemoveRecent = (e, id) => {
+    e.stopPropagation();
+    setRecentRooms(removeRecentRoom(id));
+  };
+
+  const switchMode = (nextMode) => {
+    setMode(nextMode);
+    setSubmitted(false);
+    setTouched({ roomId: false, username: false });
+  };
 
   return (
     <div className="home-shell">
-      <div className="home-bg" aria-hidden="true">
-        <div className="home-bg__grid" />
-        <div className="home-bg__glow" />
-        <div className="home-bg__glow home-bg__glow--secondary" />
-      </div>
-
-      <header className="home-topbar">
+      <header className="home-header">
         <div className="brand-lockup">
-          <BrandMark size={30} />
-          <div className="brand-lockup__text">
-            <span className="brand-lockup__name">CodeCon</span>
-            <span className="brand-lockup__tag">Collaborative IDE</span>
-          </div>
+          <BrandMark size={26} />
+          <span className="brand-lockup__name">CodeCon</span>
         </div>
-        <div className="home-topbar__meta">
-          <span className="status-pill status-pill--live">
-            <span className="status-dot" aria-hidden="true" />
-            <span className="status-pill__long">Sync Engine Ready</span>
-            <span className="status-pill__short">Ready</span>
+
+        <div className="home-header__actions">
+          <span className="home-status">
+            <span className="home-status__dot" aria-hidden="true" />
+            <span className="home-status__long">All runtimes operational</span>
+            <span className="home-status__short">Online</span>
           </span>
+          <button
+            type="button"
+            className="icon-btn"
+            onClick={toggleTheme}
+            aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+            title={theme === 'dark' ? 'Light theme' : 'Dark theme'}
+          >
+            {theme === 'dark' ? <SunIcon size={15} /> : <MoonIcon size={15} />}
+          </button>
         </div>
       </header>
 
       <main className="home-main">
-        <section className="home-hero" aria-labelledby="home-heading">
-          <div className="hero-eyebrow">
-            <ZapIcon size={13} />
-            <span>Real-time multiplayer coding workspace</span>
-          </div>
-
-          <h1 id="home-heading" className="hero-title">
-            Code together.
-            <br />
-            <span className="hero-title__accent">Execute instantly.</span>
+        <div className="home-intro">
+          <h1 className="home-title">
+            Shared code rooms, ready in seconds.
           </h1>
-
-          <p className="hero-subtitle">
-            Spin up a shared room in one click, write code side by side with
-            zero-latency sync, and run across 6 languages right in the browser.
+          <p className="home-lead">
+            A fast, distraction-free collaborative editor for pair programming,
+            technical interviews, and live debugging. Share a room ID and run
+            code directly in the browser.
           </p>
 
-          <div className="hero-preview" aria-hidden="true">
-            <div className="hero-preview__bar">
-              <div className="window-dots">
-                <span />
-                <span />
-                <span />
-              </div>
-              <div className="hero-preview__tab">
-                <CodeIcon size={12} />
-                <span>workspace.ts</span>
-              </div>
-              <div className="hero-preview__peers">
-                <span className="mini-avatar mini-avatar--a">AK</span>
-                <span className="mini-avatar mini-avatar--b">SR</span>
-                <span className="hero-preview__live">2 live</span>
-              </div>
-            </div>
-            <div className="hero-preview__code">
-              <div className="code-line">
-                <span className="ln">1</span>
-                <span>
-                  <em className="tok-kw">async function</em>{' '}
-                  <em className="tok-fn">syncSession</em>(roomId:{' '}
-                  <em className="tok-ty">string</em>) {'{'}
-                </span>
-              </div>
-              <div className="code-line">
-                <span className="ln">2</span>
-                <span>
-                  {'  '}
-                  <em className="tok-kw">const</em> channel ={' '}
-                  <em className="tok-kw">await</em> connect(roomId);
-                </span>
-              </div>
-              <div className="code-line code-line--active">
-                <span className="ln">3</span>
-                <span>
-                  {'  '}channel.<em className="tok-fn">broadcast</em>(
-                  <em className="tok-str">&quot;ready&quot;</em>);
-                  <span className="cursor-tag">
-                    <span className="cursor-caret" />
-                    <span className="cursor-label">Sushobhan</span>
-                  </span>
-                </span>
-              </div>
-              <div className="code-line">
-                <span className="ln">4</span>
-                <span>{'}'}</span>
-              </div>
-            </div>
-            <div className="hero-preview__output">
-              <TerminalIcon size={12} />
-              <span className="hero-preview__ok">Output: Session ready</span>
-              <span className="hero-preview__time">38ms</span>
-            </div>
+          <div className="runtimes-block">
+            <h2 className="home-section-label">Supported runtimes</h2>
+            <ul className="runtimes-grid">
+              {LANGUAGE_META.map((lang) => (
+                <li key={lang.id} className="runtime-item">
+                  <LanguageBadge lang={lang} size="xs" />
+                  <span className="runtime-item__name">{lang.label}</span>
+                  <span className="runtime-item__ver">{lang.version}</span>
+                </li>
+              ))}
+            </ul>
           </div>
 
-          <ul className="hero-features">
-            <li>
-              <span className="feature-icon">
-                <UsersIcon size={15} />
-              </span>
-              <div>
-                <strong>Live Presence</strong>
-                <span>See everyone collaborating in real time</span>
+          {recentRooms.length > 0 && (
+            <div className="recent-block">
+              <div className="recent-block__head">
+                <HistoryIcon size={13} />
+                <h2 className="home-section-label">Recent rooms</h2>
               </div>
-            </li>
-            <li>
-              <span className="feature-icon">
-                <TerminalIcon size={15} />
-              </span>
-              <div>
-                <strong>6 Runtimes</strong>
-                <span>JS, TS, Python, Java, C# and PHP</span>
-              </div>
-            </li>
-            <li>
-              <span className="feature-icon">
-                <ZapIcon size={15} />
-              </span>
-              <div>
-                <strong>Zero Setup</strong>
-                <span>Share a room ID or link to pair instantly</span>
-              </div>
-            </li>
-          </ul>
-        </section>
+              <ul className="recent-list">
+                {recentRooms.map((room) => {
+                  const meta = getLanguageMeta(room.language);
+                  const shortId =
+                    room.id.length > 18
+                      ? `${room.id.slice(0, 8)}...${room.id.slice(-6)}`
+                      : room.id;
+                  return (
+                    <li key={room.id} className="recent-item">
+                      <button
+                        type="button"
+                        className="recent-item__btn"
+                        onClick={() => handleRejoinRecent(room)}
+                      >
+                        <LanguageBadge lang={meta} size="xs" />
+                        <code className="recent-item__id">{shortId}</code>
+                        <span className="recent-item__time">
+                          {formatRelativeTime(room.lastVisited)}
+                        </span>
+                      </button>
+                      <button
+                        type="button"
+                        className="recent-item__remove"
+                        onClick={(e) => handleRemoveRecent(e, room.id)}
+                        aria-label={`Remove room ${shortId} from recent list`}
+                        title="Remove"
+                      >
+                        <XIcon size={12} />
+                      </button>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          )}
+        </div>
 
-        <section className="home-card-wrap" aria-label="Join or create a room">
+        <section className="home-card-wrap" aria-label="Workspace launcher">
           <div className="home-card">
-            <div className="home-card__header">
-              <h2>Join a workspace</h2>
-              <p>Paste an invitation ID or start a fresh collaborative room.</p>
+            <div className="mode-tabs" role="tablist" aria-label="Room action">
+              <button
+                type="button"
+                role="tab"
+                aria-selected={mode === 'join'}
+                className={`mode-tab ${mode === 'join' ? 'is-active' : ''}`}
+                onClick={() => switchMode('join')}
+              >
+                Join room
+              </button>
+              <button
+                type="button"
+                role="tab"
+                aria-selected={mode === 'create'}
+                className={`mode-tab ${mode === 'create' ? 'is-active' : ''}`}
+                onClick={() => switchMode('create')}
+              >
+                New room
+              </button>
             </div>
 
             <form className="home-form" onSubmit={handleSubmit} noValidate>
-              <div className="field">
-                <label htmlFor="roomId" className="field__label">
-                  Room ID
-                </label>
-                <div
-                  className={`field__control ${roomError ? 'has-error' : ''}`}
-                >
-                  <HashIcon size={15} className="field__leading" />
-                  <input
-                    ref={roomInputRef}
-                    id="roomId"
-                    name="roomId"
-                    type="text"
-                    className="field__input field__input--mono"
-                    placeholder="Paste room ID..."
-                    value={roomId}
-                    onChange={(e) => setRoomId(e.target.value)}
-                    onBlur={() => setTouched((prev) => ({ ...prev, roomId: true }))}
-                    autoComplete="off"
-                    spellCheck="false"
-                    aria-invalid={Boolean(roomError)}
-                    aria-describedby={roomError ? 'roomId-error' : undefined}
-                    required
-                  />
-                  <div className="field__actions">
+              {mode === 'join' ? (
+                <div className="field">
+                  <label htmlFor="roomId" className="field__label">
+                    Room ID
+                  </label>
+                  <div className={`field__control ${roomError ? 'has-error' : ''}`}>
+                    <input
+                      ref={roomInputRef}
+                      id="roomId"
+                      name="roomId"
+                      type="text"
+                      className="field__input field__input--mono"
+                      placeholder="Enter or paste room ID"
+                      value={roomId}
+                      onChange={(e) => setRoomId(e.target.value)}
+                      onBlur={() => setTouched((prev) => ({ ...prev, roomId: true }))}
+                      autoComplete="off"
+                      spellCheck="false"
+                      aria-invalid={Boolean(roomError)}
+                      aria-describedby={roomError ? 'roomId-error' : undefined}
+                      required
+                    />
                     <button
                       type="button"
-                      className="field__icon-btn"
+                      className="field__text-btn"
                       onClick={handlePasteRoomId}
-                      title="Paste from clipboard"
-                      aria-label="Paste room ID from clipboard"
+                      title="Paste room ID or invite link"
                     >
-                      <ClipboardIcon size={14} />
-                    </button>
-                    <button
-                      type="button"
-                      className={`field__icon-btn ${justGenerated ? 'is-success' : ''}`}
-                      onClick={handleGenerateRoomId}
-                      title="Generate random room ID"
-                      aria-label="Generate random room ID"
-                    >
-                      {justGenerated ? (
-                        <CheckIcon size={14} />
-                      ) : (
-                        <ShuffleIcon size={14} />
-                      )}
+                      <ClipboardIcon size={13} />
+                      <span>Paste</span>
                     </button>
                   </div>
+                  {roomError && (
+                    <p id="roomId-error" className="field__error" role="alert">
+                      <AlertCircleIcon size={13} />
+                      <span>{roomError}</span>
+                    </p>
+                  )}
                 </div>
-                {roomError && (
-                  <p id="roomId-error" className="field__error" role="alert">
-                    <AlertCircleIcon size={13} />
-                    <span>{roomError}</span>
-                  </p>
-                )}
-              </div>
+              ) : (
+                <>
+                  <div className="field">
+                    <span className="field__label">Generated room ID</span>
+                    <div className="field__control field__control--readonly">
+                      <code className="field__mono-value" title={newRoomId}>
+                        {newRoomId}
+                      </code>
+                      <div className="field__actions">
+                        <button
+                          type="button"
+                          className="field__icon-btn"
+                          onClick={handleCopyNewId}
+                          aria-label="Copy room ID"
+                          title="Copy room ID"
+                        >
+                          {copiedNewId ? (
+                            <CheckIcon size={13} className="text-success" />
+                          ) : (
+                            <CopyIcon size={13} />
+                          )}
+                        </button>
+                        <button
+                          type="button"
+                          className="field__icon-btn"
+                          onClick={handleRegenerateId}
+                          aria-label="Generate another room ID"
+                          title="Regenerate"
+                        >
+                          <ShuffleIcon size={13} />
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="field">
+                    <span className="field__label">Default language</span>
+                    <div className="lang-pills" role="group" aria-label="Default language">
+                      {LANGUAGE_META.map((lang) => (
+                        <button
+                          key={lang.id}
+                          type="button"
+                          className={`lang-pill ${
+                            selectedLang === lang.id ? 'is-active' : ''
+                          }`}
+                          onClick={() => setSelectedLang(lang.id)}
+                          aria-pressed={selectedLang === lang.id}
+                        >
+                          <span>{lang.label}</span>
+                        </button>
+                      ))}
+                    </div>
+                  </div>
+                </>
+              )}
 
               <div className="field">
                 <label htmlFor="username" className="field__label">
                   Display name
                 </label>
-                <div
-                  className={`field__control ${usernameError ? 'has-error' : ''}`}
-                >
-                  {previewInitials ? (
-                    <span
-                      className="field__avatar-preview"
-                      style={{
-                        background: previewPalette.bg,
-                        borderColor: previewPalette.border,
-                        color: previewPalette.text,
-                      }}
-                      aria-hidden="true"
-                    >
-                      {previewInitials}
-                    </span>
-                  ) : (
-                    <UserIcon size={15} className="field__leading" />
-                  )}
+                <div className={`field__control ${usernameError ? 'has-error' : ''}`}>
                   <input
                     ref={usernameInputRef}
                     id="username"
                     name="username"
                     type="text"
                     className="field__input"
-                    placeholder="Your name (e.g. Alex)"
+                    placeholder="e.g. Alex Rivera"
                     value={username}
                     onChange={(e) => setUsername(e.target.value)}
                     onBlur={() =>
@@ -390,27 +420,15 @@ const Home = () => {
               </div>
 
               <button type="submit" className="btn-primary btn-full">
-                <span>Enter Workspace</span>
-                <ArrowRightIcon size={16} />
+                <span>
+                  {mode === 'create' ? 'Create and open room' : 'Join room'}
+                </span>
+                <ArrowRightIcon size={15} />
               </button>
             </form>
 
-            <div className="home-divider" role="separator">
-              <span>or</span>
-            </div>
-
-            <button
-              type="button"
-              className="btn-secondary btn-full"
-              onClick={handleCreateInstantRoom}
-            >
-              <PlusIcon size={15} />
-              <span>Create a new instant room</span>
-            </button>
-
-            <p className="home-card__footnote">
-              Press <kbd className="kbd">Enter</kbd> to join immediately after
-              entering your details.
+            <p className="home-card__hint">
+              Anyone with the room ID can collaborate in real time.
             </p>
           </div>
         </section>
@@ -418,8 +436,10 @@ const Home = () => {
 
       <footer className="home-footer">
         <span>CodeCon</span>
-        <span className="home-footer__dot" aria-hidden="true" />
-        <span>Real-time pair programming &amp; cloud code execution</span>
+        <span className="home-footer__sep" aria-hidden="true">·</span>
+        <span>WebSocket real-time sync</span>
+        <span className="home-footer__sep" aria-hidden="true">·</span>
+        <span>Isolated cloud execution</span>
       </footer>
     </div>
   );

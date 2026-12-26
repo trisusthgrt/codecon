@@ -1,12 +1,13 @@
+// Calibrated, low-fatigue solid tones inspired by GitHub/Linear presence avatars
 const AVATAR_PALETTES = [
-  { bg: 'linear-gradient(135deg, #065f46 0%, #059669 100%)', border: 'rgba(52, 211, 153, 0.4)', text: '#ecfdf5' },
-  { bg: 'linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%)', border: 'rgba(96, 165, 250, 0.4)', text: '#eff6ff' },
-  { bg: 'linear-gradient(135deg, #581c87 0%, #9333ea 100%)', border: 'rgba(192, 132, 252, 0.4)', text: '#faf5ff' },
-  { bg: 'linear-gradient(135deg, #9a3412 0%, #ea580c 100%)', border: 'rgba(251, 146, 60, 0.4)', text: '#fff7ed' },
-  { bg: 'linear-gradient(135deg, #155e75 0%, #0891b2 100%)', border: 'rgba(34, 211, 238, 0.4)', text: '#ecfeff' },
-  { bg: 'linear-gradient(135deg, #831843 0%, #db2777 100%)', border: 'rgba(244, 114, 182, 0.4)', text: '#fdf2f8' },
-  { bg: 'linear-gradient(135deg, #3f6212 0%, #65a30d 100%)', border: 'rgba(163, 230, 53, 0.4)', text: '#f7fee7' },
-  { bg: 'linear-gradient(135deg, #3730a3 0%, #4f46e5 100%)', border: 'rgba(129, 140, 248, 0.4)', text: '#eef2ff' },
+  { bg: '#1f4b7a', text: '#e6f0fa' }, // Steel Blue
+  { bg: '#1e5b47', text: '#e4f5ee' }, // Forest Sage
+  { bg: '#5a3d7a', text: '#f1eaf8' }, // Muted Plum
+  { bg: '#7a4b24', text: '#faf0e6' }, // Warm Ochre
+  { bg: '#1e5663', text: '#e4f3f6' }, // Deep Teal
+  { bg: '#7a3346', text: '#f9e9ed' }, // Dusty Rose
+  { bg: '#45542b', text: '#eef2e6' }, // Olive Slate
+  { bg: '#3e476e', text: '#eceff8' }, // Indigo Dusk
 ];
 
 export const getAvatarStyle = (name = '') => {
@@ -16,7 +17,11 @@ export const getAvatarStyle = (name = '') => {
     hash = normalized.charCodeAt(i) + ((hash << 5) - hash);
   }
   const index = Math.abs(hash) % AVATAR_PALETTES.length;
-  return AVATAR_PALETTES[index];
+  return {
+    bg: AVATAR_PALETTES[index].bg,
+    border: 'transparent',
+    text: AVATAR_PALETTES[index].text,
+  };
 };
 
 export const getInitials = (name = '') => {

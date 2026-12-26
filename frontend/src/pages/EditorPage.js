@@ -14,6 +14,8 @@ import { initSocket } from '../socket';
 import { executeCode } from '../api';
 import { CODE_SNIPPETS, getLanguageMeta } from '../constants';
 import { getAvatarStyle, getInitials } from '../utils/avatar';
+import { saveRecentRoom } from '../utils/recentRooms';
+import { useTheme } from '../components/ThemeContext';
 import {
   BrandMark,
   PlayIcon,
@@ -28,8 +30,6 @@ import {
   DownloadIcon,
   FileCodeIcon,
   ShareIcon,
-  WifiIcon,
-  WifiOffIcon,
   LoaderIcon,
   AlertCircleIcon,
   CheckCircleIcon,
@@ -39,6 +39,8 @@ import {
   MinusIcon,
   WrapTextIcon,
   XIcon,
+  SunIcon,
+  MoonIcon,
   LanguageBadge,
 } from '../components/Icons';
 
@@ -47,10 +49,12 @@ const DEFAULT_SPLIT_RATIO = 62;
 const RoomEditor = ({ roomId }) => {
   const location = useLocation();
   const navigate = useNavigate();
+  const { theme, toggleTheme } = useTheme();
 
   const currentUsername = location.state?.username || '';
+  const initialLang = getLanguageMeta(location.state?.language || 'javascript').id;
 
-  const [language, setLanguage] = useState('javascript');
+  const [language, setLanguage] = useState(initialLang);
   const [clients, setClients] = useState([]);
   const [connectionStatus, setConnectionStatus] = useState('connecting');
 
@@ -129,9 +133,9 @@ const RoomEditor = ({ roomId }) => {
 
   const socketRef = useRef(null);
   const hasRoomDocumentRef = useRef(false);
-  const languageRef = useRef('javascript');
-  const codeRef = useRef(CODE_SNIPPETS.javascript);
-  const draftsRef = useRef(new Map([['javascript', CODE_SNIPPETS.javascript]]));
+  const languageRef = useRef(initialLang);
+  const codeRef = useRef(CODE_SNIPPETS[initialLang]);
+  const draftsRef = useRef(new Map([[initialLang, CODE_SNIPPETS[initialLang]]]));
   const executionIdRef = useRef(0);
   const editorInstanceRef = useRef(null);
   const workbenchRef = useRef(null);
@@ -142,6 +146,12 @@ const RoomEditor = ({ roomId }) => {
   useEffect(() => {
     document.title = `${langMeta.fileName} — CodeCon`;
   }, [langMeta.fileName]);
+
+  useEffect(() => {
+    if (currentUsername && roomId) {
+      saveRecentRoom(roomId, language);
+    }
+  }, [roomId, language, currentUsername]);
 
   const clearOutput = useCallback(() => {
     executionIdRef.current += 1;
@@ -535,39 +545,27 @@ const RoomEditor = ({ roomId }) => {
             title={`Copy room ID: ${roomId}`}
             aria-label={`Copy room ID ${roomId}`}
           >
-            <span className="room-chip__label">Room</span>
             <code className="room-chip__id">{shortRoomId}</code>
             {copiedId ? (
-              <CheckIcon size={13} className="text-accent" />
+              <CheckIcon size={12} className="text-success" />
             ) : (
-              <CopyIcon size={13} />
+              <CopyIcon size={12} />
             )}
           </button>
 
           <span
-            className={`conn-pill conn-pill--${connectionStatus}`}
+            className={`conn-indicator conn-indicator--${connectionStatus}`}
             role="status"
             aria-live="polite"
           >
             <span className="conn-dot" aria-hidden="true" />
-            {connectionStatus === 'connected' && (
-              <>
-                <WifiIcon size={12} />
-                <span>Live</span>
-              </>
-            )}
-            {connectionStatus === 'connecting' && (
-              <>
-                <LoaderIcon size={12} />
-                <span>Connecting</span>
-              </>
-            )}
-            {connectionStatus === 'offline' && (
-              <>
-                <WifiOffIcon size={12} />
-                <span>Offline</span>
-              </>
-            )}
+            <span>
+              {connectionStatus === 'connected'
+                ? 'Synced'
+                : connectionStatus === 'connecting'
+                ? 'Connecting'
+                : 'Offline'}
+            </span>
           </span>
         </div>
 
@@ -592,7 +590,6 @@ const RoomEditor = ({ roomId }) => {
                     className="avatar-stack__item"
                     style={{
                       background: palette.bg,
-                      borderColor: palette.border,
                       color: palette.text,
                     }}
                     title={client.username}
@@ -609,18 +606,27 @@ const RoomEditor = ({ roomId }) => {
 
           <button
             type="button"
+            className="icon-btn"
+            onClick={toggleTheme}
+            aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
+            title={theme === 'dark' ? 'Light theme' : 'Dark theme'}
+          >
+            {theme === 'dark' ? <SunIcon size={15} /> : <MoonIcon size={15} />}
+          </button>
+
+          <button
+            type="button"
             className="btn-run"
             onClick={runCode}
             disabled={outputState === 'running'}
             title="Run code (Ctrl+Enter)"
           >
             {outputState === 'running' ? (
-              <LoaderIcon size={14} />
+              <LoaderIcon size={13} />
             ) : (
-              <PlayIcon size={13} />
+              <PlayIcon size={12} />
             )}
             <span>{outputState === 'running' ? 'Running' : 'Run'}</span>
-            <kbd className="kbd kbd--run">Ctrl+↵</kbd>
           </button>
 
           <button

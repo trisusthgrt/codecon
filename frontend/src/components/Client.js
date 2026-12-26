@@ -6,13 +6,12 @@ const Client = ({ username, isCurrentUser = false }) => {
   const initials = getInitials(username);
 
   return (
-    <li className={`client-row ${isCurrentUser ? 'client-row--self' : ''}`}>
+    <li className="client-row">
       <div className="client-avatar-wrap">
         <div
           className="client-avatar"
           style={{
             background: palette.bg,
-            borderColor: palette.border,
             color: palette.text,
           }}
           aria-hidden="true"
@@ -21,14 +20,10 @@ const Client = ({ username, isCurrentUser = false }) => {
         </div>
         <span className="client-status-dot" aria-hidden="true" />
       </div>
-      <div className="client-info">
-        <span className="client-name" title={username}>
-          {username}
-        </span>
-        <span className="client-meta">
-          {isCurrentUser ? 'You · Editing' : 'Active in room'}
-        </span>
-      </div>
+      <span className="client-name" title={username}>
+        {username}
+      </span>
+      {isCurrentUser && <span className="client-self-tag">You</span>}
     </li>
   );
 };

@@ -14,71 +14,42 @@ const iconProps = (size = 16, className = '') => ({
   focusable: 'false',
 });
 
-export const BrandMark = ({ size = 28, className = '' }) => (
+export const BrandMark = ({ size = 26, className = '' }) => (
   <svg
     width={size}
     height={size}
-    viewBox="0 0 32 32"
+    viewBox="0 0 28 28"
     fill="none"
     className={className}
     aria-hidden="true"
     focusable="false"
   >
     <rect
-      x="1"
-      y="1"
-      width="30"
-      height="30"
-      rx="9"
-      fill="url(#cc-brand-bg)"
-      stroke="url(#cc-brand-stroke)"
-      strokeWidth="1.2"
+      width="28"
+      height="28"
+      rx="6"
+      fill="var(--brand-mark-bg)"
     />
     <path
-      d="M12.5 11.25L8 16L12.5 20.75"
-      stroke="#34d399"
-      strokeWidth="2.2"
+      d="M11 9.25L6.75 14L11 18.75"
+      stroke="var(--brand-mark-fg)"
+      strokeWidth="2.1"
       strokeLinecap="round"
       strokeLinejoin="round"
     />
     <path
-      d="M19.5 11.25L24 16L19.5 20.75"
-      stroke="#6ee7b7"
-      strokeWidth="2.2"
+      d="M17 9.25L21.25 14L17 18.75"
+      stroke="var(--brand-mark-fg)"
+      strokeWidth="2.1"
       strokeLinecap="round"
       strokeLinejoin="round"
     />
     <path
-      d="M17.25 9.75L14.75 22.25"
-      stroke="#f4f4f6"
-      strokeOpacity="0.82"
-      strokeWidth="1.9"
+      d="M15.4 8L12.6 20"
+      stroke="var(--accent-primary)"
+      strokeWidth="2"
       strokeLinecap="round"
     />
-    <defs>
-      <linearGradient
-        id="cc-brand-bg"
-        x1="0"
-        y1="0"
-        x2="32"
-        y2="32"
-        gradientUnits="userSpaceOnUse"
-      >
-        <stop stopColor="#17201c" />
-        <stop offset="1" stopColor="#0d1117" />
-      </linearGradient>
-      <linearGradient
-        id="cc-brand-stroke"
-        x1="0"
-        y1="0"
-        x2="32"
-        y2="32"
-        gradientUnits="userSpaceOnUse"
-      >
-        <stop stopColor="#34d399" stopOpacity="0.55" />
-        <stop offset="1" stopColor="#34d399" stopOpacity="0.12" />
-      </linearGradient>
-    </defs>
   </svg>
 );
 
@@ -370,14 +341,44 @@ export const CommandIcon = ({ size = 14, className = '' }) => (
   </svg>
 );
 
+export const SunIcon = ({ size = 16, className = '' }) => (
+  <svg {...iconProps(size, className)}>
+    <circle cx="12" cy="12" r="4" />
+    <path d="M12 2v2" />
+    <path d="M12 20v2" />
+    <path d="M4.93 4.93l1.41 1.41" />
+    <path d="M17.66 17.66l1.41 1.41" />
+    <path d="M2 12h2" />
+    <path d="M20 12h2" />
+    <path d="M6.34 17.66l-1.41 1.41" />
+    <path d="M19.07 4.93l-1.41 1.41" />
+  </svg>
+);
+
+export const MoonIcon = ({ size = 16, className = '' }) => (
+  <svg {...iconProps(size, className)}>
+    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z" />
+  </svg>
+);
+
+export const HistoryIcon = ({ size = 16, className = '' }) => (
+  <svg {...iconProps(size, className)}>
+    <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+    <polyline points="3 3 3 8 8 8" />
+    <polyline points="12 7 12 12 15 14" />
+  </svg>
+);
+
+export const LockIcon = ({ size = 14, className = '' }) => (
+  <svg {...iconProps(size, className)}>
+    <rect x="3" y="11" width="18" height="11" rx="2" ry="2" />
+    <path d="M7 11V7a5 5 0 0 1 10 0v4" />
+  </svg>
+);
+
 export const LanguageBadge = ({ lang, size = 'md' }) => (
   <span
-    className={`lang-badge lang-badge--${size}`}
-    style={{
-      background: lang.badgeBg,
-      borderColor: lang.badgeBorder,
-      color: lang.badgeColor,
-    }}
+    className={`lang-badge lang-badge--${size} lang-badge--${lang.id}`}
     aria-hidden="true"
   >
     {lang.shortLabel}
