@@ -1,18 +1,95 @@
 export const LANGUAGE_VERSIONS = {
-    javascript: "18.15.0",
-    typescript: "5.0.3",
-    python: "3.10.0",
-    java: "15.0.2",
-    csharp: "6.12.0",
-    php: "8.2.3",
-  };
-  
-  export const CODE_SNIPPETS = {
-    javascript: `\nfunction greet(name) {\n\tconsole.log("Hello, " + name + "!");\n}\n\ngreet("Alex");\n`,
-    typescript: `\ntype Params = {\n\tname: string;\n}\n\nfunction greet(data: Params) {\n\tconsole.log("Hello, " + data.name + "!");\n}\n\ngreet({ name: "Alex" });\n`,
-    python: `\ndef greet(name):\n\tprint("Hello, " + name + "!")\n\ngreet("Alex")\n`,
-    java: `\npublic class HelloWorld {\n\tpublic static void main(String[] args) {\n\t\tSystem.out.println("Hello World");\n\t}\n}\n`,
-    csharp:
-      'using System;\n\nnamespace HelloWorld\n{\n\tclass Hello { \n\t\tstatic void Main(string[] args) {\n\t\t\tConsole.WriteLine("Hello World in C#");\n\t\t}\n\t}\n}\n',
-    php: "<?php\n\n$name = 'Alex';\necho $name;\n",
-  };
+  javascript: '18.20.4',
+  typescript: '5.6.2',
+  python: '3.10.22',
+  java: '21',
+  csharp: '6.12.0',
+  php: '8.2.24',
+};
+
+export const LANGUAGE_META = [
+  {
+    id: 'javascript',
+    label: 'JavaScript',
+    shortLabel: 'JS',
+    runtime: 'Node.js',
+    version: '18.20.4',
+    fileName: 'main.js',
+    cmMode: { name: 'javascript', json: false },
+    badgeBg: 'rgba(250, 204, 21, 0.14)',
+    badgeBorder: 'rgba(250, 204, 21, 0.32)',
+    badgeColor: '#fde047',
+  },
+  {
+    id: 'typescript',
+    label: 'TypeScript',
+    shortLabel: 'TS',
+    runtime: 'TS Node',
+    version: '5.6.2',
+    fileName: 'main.ts',
+    cmMode: 'text/typescript',
+    badgeBg: 'rgba(96, 165, 250, 0.14)',
+    badgeBorder: 'rgba(96, 165, 250, 0.32)',
+    badgeColor: '#93c5fd',
+  },
+  {
+    id: 'python',
+    label: 'Python',
+    shortLabel: 'PY',
+    runtime: 'CPython',
+    version: '3.10.22',
+    fileName: 'main.py',
+    cmMode: 'python',
+    badgeBg: 'rgba(56, 189, 248, 0.14)',
+    badgeBorder: 'rgba(56, 189, 248, 0.32)',
+    badgeColor: '#7dd3fc',
+  },
+  {
+    id: 'java',
+    label: 'Java',
+    shortLabel: 'JV',
+    runtime: 'OpenJDK',
+    version: '21',
+    fileName: 'Main.java',
+    cmMode: 'text/x-java',
+    badgeBg: 'rgba(251, 146, 60, 0.14)',
+    badgeBorder: 'rgba(251, 146, 60, 0.32)',
+    badgeColor: '#fdba74',
+  },
+  {
+    id: 'csharp',
+    label: 'C#',
+    shortLabel: 'C#',
+    runtime: 'Mono',
+    version: '6.12.0',
+    fileName: 'Program.cs',
+    cmMode: 'text/x-csharp',
+    badgeBg: 'rgba(192, 132, 252, 0.14)',
+    badgeBorder: 'rgba(192, 132, 252, 0.32)',
+    badgeColor: '#d8b4fe',
+  },
+  {
+    id: 'php',
+    label: 'PHP',
+    shortLabel: 'PHP',
+    runtime: 'PHP CLI',
+    version: '8.2.24',
+    fileName: 'index.php',
+    cmMode: 'text/x-php',
+    badgeBg: 'rgba(129, 140, 248, 0.14)',
+    badgeBorder: 'rgba(129, 140, 248, 0.32)',
+    badgeColor: '#a5b4fc',
+  },
+];
+
+export const getLanguageMeta = (languageId) =>
+  LANGUAGE_META.find((lang) => lang.id === languageId) || LANGUAGE_META[0];
+
+export const CODE_SNIPPETS = {
+  javascript: `function greet(name) {\n  return \`Hello, \${name}! Welcome to CodeCon.\`;\n}\n\nconsole.log(greet("World"));\n`,
+  typescript: `type GreetingParams = {\n  name: string;\n  role: string;\n};\n\nfunction greet({ name, role }: GreetingParams): string {\n  return \`Hello, \${name} (\${role})!\`;\n}\n\nconsole.log(greet({ name: "Alex", role: "Engineer" }));\n`,
+  python: `def greet(name: str) -> str:\n    return f"Hello, {name}! Welcome to CodeCon."\n\nprint(greet("World"))\n`,
+  java: `public class HelloWorld {\n    public static void main(String[] args) {\n        System.out.println("Hello, World! Welcome to CodeCon.");\n    }\n}\n`,
+  csharp: `using System;\n\nnamespace HelloWorld\n{\n    class Hello\n    {\n        static void Main(string[] args)\n        {\n            Console.WriteLine("Hello, World! Welcome to CodeCon.");\n        }\n    }\n}\n`,
+  php: `<?php\n\nfunction greet($name) {\n    return "Hello, " . $name . "! Welcome to CodeCon.";\n}\n\necho greet("World") . "\\n";\n`,
+};
