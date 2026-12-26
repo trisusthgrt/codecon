@@ -1,0 +1,78 @@
+name: Render deployment status
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  report:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: Render Production
+      url: https://codecon-mexw.onrender.com
+    steps:
+      - name: Wait for Render to deploy this commit
+        env:
+          RENDER_API_KEY: ${{ secrets.RENDER_API_KEY }}
+          RENDER_SERVICE_ID: srv-dcnsqem8bjmc738fle40
+        run: |
+          node --input-type=module <<'NODE'
+          import { setTimeout as delay } from 'node:timers/promises';
+
+          const { GITHUB_SHA, RENDER_API_KEY, RENDER_SERVICE_ID } = process.env;
+          if (!RENDER_API_KEY) throw new Error('Set the RENDER_API_KEY Actions secret.');
+
+          const url = new URL(`https://api.render.com/v1/services/${RENDER_SERVICE_ID}/deploys`);
+          url.searchParams.set('limit', '30');
+          const failedStatuses = new Set([
+            'build_failed', 'pre_deploy_failed', 'update_failed', 'canceled', 'deactivated',
+          ]);
+          async function getDeploys() {
+            let response;
+            try {
+              response = await fetch(url, {
+                headers: { Authorization: `Bearer ${RENDER_API_KEY}`, Accept: 'application/json' },
+                signal: AbortSignal.timeout(15_000),
+                redirect: 'error',
+              });
+            } catch {
+              return [];
+            }
+
+            if (response.status === 429 || response.status >= 500) return [];
+            if (!response.ok) throw new Error(`Render API returned HTTP ${response.status}. Check the service ID and API key permissions.`);
+            return (await response.json()).map(({ deploy }) => deploy);
+          }
+
+          async function waitForLiveDeploy() {
+            const deadline = Date.now() + 12 * 60_000;
+            let previousStatus;
+
+            while (Date.now() < deadline) {
+              const matchingDeploys = (await getDeploys())
+                .filter((deploy) => deploy?.commit?.id === GITHUB_SHA);
+              const live = matchingDeploys.find((deploy) => deploy.status === 'live');
+              if (live) return live;
+
+              const newest = matchingDeploys.sort((a, b) => Date.parse(b.createdAt) - Date.parse(a.createdAt))[0];
+              if (failedStatuses.has(newest?.status)) {
+                throw new Error(`Render deploy ${newest.id} ended with ${newest.status} for ${GITHUB_SHA}.`);
+              }
+
+              const status = newest?.status ?? 'waiting for a matching Render deploy';
+              if (status !== previousStatus) console.log(status);
+              previousStatus = status;
+              await delay(15_000);
+            }
+
+            throw new Error(`Timed out waiting for Render to confirm ${GITHUB_SHA} is live. Check Render Deploys and Auto-Deploy settings.`);
+          }
+
+          const deployment = await waitForLiveDeploy();
+          console.log(`Render deploy ${deployment.id} is live for ${GITHUB_SHA}.`);
+          NODE
