@@ -1,7 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import Codemirror from 'codemirror';
 import 'codemirror/lib/codemirror.css';
-import 'codemirror/theme/dracula.css';
 import 'codemirror/mode/javascript/javascript';
 import 'codemirror/mode/python/python';
 import 'codemirror/mode/clike/clike';
@@ -47,7 +46,7 @@ const CodeEditor = ({
     const langMeta = getLanguageMeta(language);
     const cm = Codemirror.fromTextArea(textareaRef.current, {
       mode: langMeta.cmMode,
-      theme: 'dracula',
+      theme: 'codecon',
       autoCloseTags: true,
       autoCloseBrackets: true,
       matchBrackets: true,

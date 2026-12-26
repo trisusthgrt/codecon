@@ -105,6 +105,11 @@ export default function ConsolePane({
       </div>
 
       <div className="pane-content pane-content--console cc-scroll">
+        {outputState === 'running' && (
+          <div className="console-progress-track" aria-hidden="true">
+            <div className="console-progress-bar" />
+          </div>
+        )}
         {outputState === 'idle' && !output && (
           <div className="console-empty">
             <div className="console-empty__icon">

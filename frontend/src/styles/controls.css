@@ -1,11 +1,11 @@
 /* =========================================================
-   CodeCon — Production UI Stylesheet
-   Clean, matte, architectural Dark & Light IDE aesthetic.
+   CodeCon — Shared Controls, Badges & Toast Styling
    ========================================================= */
 
 .text-success,
 .text-accent {
   color: var(--success);
+  animation: cc-pop-in 200ms var(--ease-spring) both;
 }
 
 /* ---------- Toast Notifications ---------- */
@@ -19,18 +19,19 @@
   font-weight: 500 !important;
   padding: 9px 13px !important;
   box-shadow: var(--shadow-md) !important;
+  transition: background-color var(--transition-theme), border-color var(--transition-theme);
 }
 
-/* ---------- Shared Controls ---------- */
+/* ---------- Shared Buttons ---------- */
 
 .btn-primary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 7px;
-  height: 40px;
+  height: 41px;
   padding: 0 16px;
-  border: 1px solid rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: var(--radius-sm);
   background: var(--accent-primary);
   color: var(--accent-primary-ink);
@@ -38,16 +39,29 @@
   font-weight: 500;
   letter-spacing: -0.01em;
   cursor: pointer;
-  box-shadow: var(--shadow-sm);
-  transition: background var(--transition-fast), transform var(--transition-fast);
+  box-shadow: 0 1px 2px rgba(20, 24, 33, 0.12),
+    0 3px 10px rgba(37, 99, 235, 0.18);
+  transition: background var(--transition-fast), transform var(--transition-fast),
+    box-shadow var(--transition-fast);
 }
 
 .btn-primary:hover {
   background: var(--accent-primary-hover);
+  box-shadow: 0 2px 4px rgba(20, 24, 33, 0.14),
+    0 6px 18px rgba(37, 99, 235, 0.25);
+  transform: translateY(-1px);
+}
+
+.btn-primary:hover .cc-icon {
+  transform: translateX(3px);
+}
+
+.btn-primary .cc-icon {
+  transition: transform var(--transition-fast);
 }
 
 .btn-primary:active {
-  transform: translateY(0.5px);
+  transform: translateY(0) scale(0.985);
 }
 
 .btn-secondary {
@@ -64,12 +78,19 @@
   font-size: 13px;
   font-weight: 500;
   cursor: pointer;
-  transition: background var(--transition-fast), border-color var(--transition-fast);
+  box-shadow: var(--shadow-sm);
+  transition: background var(--transition-fast), border-color var(--transition-fast),
+    transform var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .btn-secondary:hover {
   background: var(--bg-hover);
   border-color: var(--border-strong);
+  transform: translateY(-1px);
+}
+
+.btn-secondary:active {
+  transform: translateY(0) scale(0.98);
 }
 
 .btn-sm {
@@ -107,24 +128,26 @@
   font-weight: 600;
   letter-spacing: -0.02em;
   flex-shrink: 0;
+  transition: transform var(--transition-fast), background-color var(--transition-theme),
+    color var(--transition-theme);
 }
 
 .lang-badge--xs {
-  min-width: 22px;
+  min-width: 24px;
   height: 18px;
   padding: 0 4px;
   font-size: 9.5px;
 }
 
 .lang-badge--sm {
-  min-width: 26px;
+  min-width: 28px;
   height: 20px;
   padding: 0 5px;
   font-size: 10px;
 }
 
 .lang-badge--md {
-  min-width: 30px;
+  min-width: 32px;
   height: 22px;
   padding: 0 6px;
   font-size: 10.5px;
@@ -174,4 +197,3 @@
   background: var(--lang-sql-bg);
   color: var(--lang-sql-fg);
 }
-

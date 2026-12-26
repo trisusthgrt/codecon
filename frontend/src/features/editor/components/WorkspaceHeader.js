@@ -119,7 +119,9 @@ export default function WorkspaceHeader({
           aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
           title={theme === 'dark' ? 'Light theme' : 'Dark theme'}
         >
-          {theme === 'dark' ? <SunIcon size={15} /> : <MoonIcon size={15} />}
+          <span key={theme} className="theme-icon-swap">
+            {theme === 'dark' ? <SunIcon size={15} /> : <MoonIcon size={15} />}
+          </span>
         </button>
 
         <button

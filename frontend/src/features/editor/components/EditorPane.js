@@ -24,7 +24,7 @@ export default function EditorPane({
       hidden={hidden}
     >
       <div className="pane-header">
-        <div className="editor-tab">
+        <div key={langMeta.id} className="editor-tab">
           <LanguageBadge lang={langMeta} size="xs" />
           <span className="editor-tab__name">{langMeta.fileName}</span>
           <span className="editor-tab__dot" aria-hidden="true" />

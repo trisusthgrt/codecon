@@ -5,7 +5,44 @@
 @media (max-width: 1080px) {
   .home-main {
     grid-template-columns: minmax(0, 1fr) minmax(320px, 390px);
-    gap: 40px;
+    gap: 36px;
+  }
+
+  .runtimes-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 961px) and (max-height: 760px) {
+  .home-header {
+    padding-top: 10px;
+    padding-bottom: 10px;
+  }
+
+  .home-main {
+    padding-top: 12px;
+    padding-bottom: 12px;
+  }
+
+  .home-intro {
+    gap: 13px;
+  }
+
+  .home-card {
+    padding: 20px;
+  }
+
+  .mode-tabs {
+    margin-bottom: 16px;
+  }
+
+  .home-form {
+    gap: 12px;
+  }
+
+  .home-footer {
+    padding-top: 9px;
+    padding-bottom: 10px;
   }
 }
 
@@ -110,6 +147,18 @@
     transform: none;
     min-width: 0;
     max-width: none;
+    animation: cc-dropdown-sheet-pop 170ms var(--ease-out) both;
+  }
+
+  @keyframes cc-dropdown-sheet-pop {
+    from {
+      opacity: 0;
+      transform: translateY(-6px) scale(0.98);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
   }
 }
 

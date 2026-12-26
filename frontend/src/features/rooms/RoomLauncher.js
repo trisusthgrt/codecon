@@ -196,7 +196,9 @@ const RoomLauncher = () => {
             aria-label={theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme'}
             title={theme === 'dark' ? 'Light theme' : 'Dark theme'}
           >
-            {theme === 'dark' ? <SunIcon size={15} /> : <MoonIcon size={15} />}
+            <span key={theme} className="theme-icon-swap">
+              {theme === 'dark' ? <SunIcon size={15} /> : <MoonIcon size={15} />}
+            </span>
           </button>
         </div>
       </header>
@@ -231,7 +233,7 @@ const RoomLauncher = () => {
                 <HistoryIcon size={13} />
                 <h2 className="home-section-label">Recent rooms</h2>
               </div>
-              <ul className="recent-list">
+              <ul className="recent-list cc-scroll">
                 {recentRooms.map((room) => {
                   const meta = getLanguageMeta(room.language);
                   const shortId =
@@ -291,7 +293,7 @@ const RoomLauncher = () => {
               </button>
             </div>
 
-            <form className="home-form" onSubmit={handleSubmit} noValidate>
+            <form key={mode} className="home-form" onSubmit={handleSubmit} noValidate>
               {mode === 'join' ? (
                 <div className="field">
                   <label htmlFor="roomId" className="field__label">
