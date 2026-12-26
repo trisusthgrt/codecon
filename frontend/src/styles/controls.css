@@ -1,0 +1,199 @@
+/* =========================================================
+   CodeCon — Shared Controls, Badges & Toast Styling
+   ========================================================= */
+
+.text-success,
+.text-accent {
+  color: var(--success);
+  animation: cc-pop-in 200ms var(--ease-spring) both;
+}
+
+/* ---------- Toast Notifications ---------- */
+
+.cc-toast {
+  background: var(--bg-elevated) !important;
+  color: var(--text-primary) !important;
+  border: 1px solid var(--border-default) !important;
+  border-radius: var(--radius-md) !important;
+  font-size: 13px !important;
+  font-weight: 500 !important;
+  padding: 9px 13px !important;
+  box-shadow: var(--shadow-md) !important;
+  transition: background-color var(--transition-theme), border-color var(--transition-theme);
+}
+
+/* ---------- Shared Buttons ---------- */
+
+.btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 41px;
+  padding: 0 16px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: var(--radius-sm);
+  background: var(--accent-primary);
+  color: var(--accent-primary-ink);
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  cursor: pointer;
+  box-shadow: 0 1px 2px rgba(20, 24, 33, 0.12),
+    0 3px 10px rgba(37, 99, 235, 0.18);
+  transition: background var(--transition-fast), transform var(--transition-fast),
+    box-shadow var(--transition-fast);
+}
+
+.btn-primary:hover {
+  background: var(--accent-primary-hover);
+  box-shadow: 0 2px 4px rgba(20, 24, 33, 0.14),
+    0 6px 18px rgba(37, 99, 235, 0.25);
+  transform: translateY(-1px);
+}
+
+.btn-primary:hover .cc-icon {
+  transform: translateX(3px);
+}
+
+.btn-primary .cc-icon {
+  transition: transform var(--transition-fast);
+}
+
+.btn-primary:active {
+  transform: translateY(0) scale(0.985);
+}
+
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 14px;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-sm);
+  background: var(--bg-elevated);
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: var(--shadow-sm);
+  transition: background var(--transition-fast), border-color var(--transition-fast),
+    transform var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.btn-secondary:hover {
+  background: var(--bg-hover);
+  border-color: var(--border-strong);
+  transform: translateY(-1px);
+}
+
+.btn-secondary:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.btn-sm {
+  height: 32px;
+  padding: 0 11px;
+  font-size: 12.5px;
+}
+
+.btn-full {
+  width: 100%;
+}
+
+.kbd {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1px 5px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border-default);
+  background: var(--bg-canvas);
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+/* Language Badges (theme-aware tokens) */
+.lang-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-xs);
+  font-family: var(--font-mono);
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  flex-shrink: 0;
+  transition: transform var(--transition-fast), background-color var(--transition-theme),
+    color var(--transition-theme);
+}
+
+.lang-badge--xs {
+  min-width: 24px;
+  height: 18px;
+  padding: 0 4px;
+  font-size: 9.5px;
+}
+
+.lang-badge--sm {
+  min-width: 28px;
+  height: 20px;
+  padding: 0 5px;
+  font-size: 10px;
+}
+
+.lang-badge--md {
+  min-width: 32px;
+  height: 22px;
+  padding: 0 6px;
+  font-size: 10.5px;
+}
+
+.lang-badge--javascript {
+  background: var(--lang-js-bg);
+  color: var(--lang-js-fg);
+}
+.lang-badge--typescript {
+  background: var(--lang-ts-bg);
+  color: var(--lang-ts-fg);
+}
+.lang-badge--python {
+  background: var(--lang-py-bg);
+  color: var(--lang-py-fg);
+}
+.lang-badge--java {
+  background: var(--lang-java-bg);
+  color: var(--lang-java-fg);
+}
+.lang-badge--csharp {
+  background: var(--lang-cs-bg);
+  color: var(--lang-cs-fg);
+}
+.lang-badge--php {
+  background: var(--lang-php-bg);
+  color: var(--lang-php-fg);
+}
+.lang-badge--c {
+  background: var(--lang-c-bg);
+  color: var(--lang-c-fg);
+}
+.lang-badge--cpp {
+  background: var(--lang-cpp-bg);
+  color: var(--lang-cpp-fg);
+}
+.lang-badge--go {
+  background: var(--lang-go-bg);
+  color: var(--lang-go-fg);
+}
+.lang-badge--rust {
+  background: var(--lang-rust-bg);
+  color: var(--lang-rust-fg);
+}
+.lang-badge--sql {
+  background: var(--lang-sql-bg);
+  color: var(--lang-sql-fg);
+}
