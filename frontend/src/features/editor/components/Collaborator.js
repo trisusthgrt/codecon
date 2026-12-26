@@ -1,7 +1,7 @@
 import React from 'react';
-import { getAvatarStyle, getInitials } from '../utils/avatar';
+import { getAvatarStyle, getInitials } from '../../../shared/ui/avatar';
 
-const Client = ({ username, isCurrentUser = false }) => {
+const Collaborator = ({ username, isCurrentUser = false }) => {
   const palette = getAvatarStyle(username);
   const initials = getInitials(username);
 
@@ -28,4 +28,4 @@ const Client = ({ username, isCurrentUser = false }) => {
   );
 };
 
-export default Client;
+export default Collaborator;

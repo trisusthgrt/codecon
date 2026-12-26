@@ -1,5 +1,5 @@
 import axios from 'axios';
-import { executeCode } from './api';
+import { executeCode } from './wandbox';
 
 jest.mock('axios', () => ({ post: jest.fn() }));
 

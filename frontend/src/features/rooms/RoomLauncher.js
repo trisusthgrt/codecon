@@ -15,18 +15,18 @@ import {
   HistoryIcon,
   XIcon,
   LanguageBadge,
-} from '../components/Icons';
-import { useTheme } from '../components/ThemeContext';
-import { LANGUAGE_META, getLanguageMeta } from '../constants';
+} from '../../shared/ui/Icons';
+import { useTheme } from '../../app/ThemeContext';
+import { LANGUAGE_META, getLanguageMeta } from '../languages/catalog';
 import {
   getRecentRooms,
   removeRecentRoom,
   formatRelativeTime,
-} from '../utils/recentRooms';
+} from './recentRooms';
 
 const USERNAME_STORAGE_KEY = 'codecon:username';
 
-const Home = () => {
+const RoomLauncher = () => {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const { theme, toggleTheme } = useTheme();
@@ -35,7 +35,7 @@ const Home = () => {
 
   const inviteRoom = searchParams.get('room') || '';
 
-  const [mode, setMode] = useState(inviteRoom ? 'join' : 'join'); // 'join' | 'create'
+  const [mode, setMode] = useState('join');
   const [roomId, setRoomId] = useState(inviteRoom);
   const [newRoomId, setNewRoomId] = useState(() => uuidV4());
   const [selectedLang, setSelectedLang] = useState('javascript');
@@ -445,4 +445,4 @@ const Home = () => {
   );
 };
 
-export default Home;
+export default RoomLauncher;

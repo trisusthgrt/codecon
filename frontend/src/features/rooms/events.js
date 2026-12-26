@@ -1,4 +1,4 @@
-const ACTIONS = {
+const ROOM_EVENTS = {
     JOIN: 'join',
     JOINED: 'joined',
     DISCONNECTED: 'disconnected',
@@ -7,4 +7,4 @@ const ACTIONS = {
     LEAVE: 'leave',
 };
 
-module.exports = ACTIONS;
+export default ROOM_EVENTS;

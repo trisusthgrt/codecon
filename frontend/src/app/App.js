@@ -1,9 +1,12 @@
-import './App.css';
+import '../styles/controls.css';
+import '../styles/launcher.css';
+import '../styles/editor.css';
+import '../styles/responsive.css';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { Toaster } from 'react-hot-toast';
-import Home from './pages/Home';
-import EditorPage from './pages/EditorPage';
-import { ThemeProvider } from './components/ThemeContext';
+import RoomLauncher from '../features/rooms/RoomLauncher';
+import EditorPage from '../features/editor/EditorPage';
+import { ThemeProvider } from './ThemeContext';
 
 function App() {
   return (
@@ -31,7 +34,7 @@ function App() {
       />
       <BrowserRouter>
         <Routes>
-          <Route path="/" element={<Home />} />
+          <Route path="/" element={<RoomLauncher />} />
           <Route path="/editor/:roomId" element={<EditorPage />} />
         </Routes>
       </BrowserRouter>

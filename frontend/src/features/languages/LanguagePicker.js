@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { LANGUAGE_META, getLanguageMeta } from '../constants';
-import { CheckIcon, ChevronDownIcon, LanguageBadge } from './Icons';
+import { LANGUAGE_META, getLanguageMeta } from './catalog';
+import { CheckIcon, ChevronDownIcon, LanguageBadge } from '../../shared/ui/Icons';
 
 let listboxCounter = 0;
 

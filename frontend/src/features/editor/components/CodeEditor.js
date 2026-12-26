@@ -17,9 +17,9 @@ import 'codemirror/addon/edit/closebrackets';
 import 'codemirror/addon/edit/matchbrackets';
 import 'codemirror/addon/selection/active-line';
 import 'codemirror/addon/comment/comment';
-import { getLanguageMeta } from '../constants';
+import { getLanguageMeta } from '../../languages/catalog';
 
-const Editor = ({
+const CodeEditor = ({
   roomId,
   language,
   initialCode,
@@ -137,4 +137,4 @@ const Editor = ({
   );
 };
 
-export default Editor;
+export default CodeEditor;

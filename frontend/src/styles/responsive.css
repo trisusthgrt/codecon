@@ -1,0 +1,247 @@
+/* =========================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================= */
+
+@media (max-width: 1080px) {
+  .home-main {
+    grid-template-columns: minmax(0, 1fr) minmax(320px, 390px);
+    gap: 40px;
+  }
+}
+
+@media (max-width: 960px) {
+  .home-main {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 32px;
+    padding-top: 28px;
+  }
+
+  .home-intro {
+    padding-top: 0;
+  }
+
+  .runtimes-block,
+  .recent-block,
+  .home-card {
+    max-width: 520px;
+  }
+
+  .sidebar-backdrop {
+    display: block;
+    position: fixed;
+    inset: 46px 0 24px 0;
+    background: rgba(0, 0, 0, 0.48);
+    z-index: 35;
+  }
+
+  .ide-sidebar {
+    position: fixed;
+    top: 46px;
+    bottom: 24px;
+    left: 0;
+    z-index: 40;
+    width: min(276px, 84dvw);
+    box-shadow: var(--shadow-lg);
+    transform: translateX(0);
+    transition: transform var(--transition-med), opacity var(--transition-med);
+  }
+
+  .ide-sidebar.is-closed {
+    width: min(276px, 84dvw);
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+
+  .sidebar-close-mobile {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    margin-top: 6px;
+    height: 32px;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-default);
+    background: var(--bg-elevated);
+    color: var(--text-primary);
+    font-size: 12px;
+    cursor: pointer;
+  }
+
+  .avatar-stack {
+    display: none;
+  }
+}
+
+@media (max-width: 720px) {
+  .ide-topbar {
+    gap: 6px;
+    padding: 0 8px;
+  }
+
+  .ide-topbar__left,
+  .ide-topbar__right {
+    gap: 4px;
+  }
+
+  .ide-brand__name,
+  .ide-divider-v,
+  .room-chip,
+  .conn-indicator,
+  .lang-picker__version,
+  .btn-leave__text,
+  .statusbar__hide-sm {
+    display: none;
+  }
+
+  .btn-run {
+    padding: 0 10px;
+    font-size: 12.5px;
+  }
+
+  .btn-leave {
+    padding: 0 8px;
+  }
+
+  .lang-picker__menu {
+    position: fixed;
+    top: 52px;
+    left: 12px;
+    right: 12px;
+    transform: none;
+    min-width: 0;
+    max-width: none;
+  }
+}
+
+@media (max-width: 680px) {
+  .home-header,
+  .home-main,
+  .home-footer {
+    padding-left: 18px;
+    padding-right: 18px;
+  }
+
+  .runtimes-block,
+  .recent-block,
+  .home-card {
+    max-width: 100%;
+  }
+
+  .pane-action-btn span {
+    display: none;
+  }
+
+  .console-empty {
+    padding: 16px;
+    min-height: 140px;
+  }
+}
+
+@media (max-width: 480px) {
+  .home-header {
+    padding: 14px 16px;
+  }
+
+  .home-main {
+    padding: 20px 16px 32px;
+    gap: 24px;
+  }
+
+  .home-card {
+    padding: 18px;
+  }
+
+  .runtimes-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .lang-pills {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .home-status__long {
+    display: none;
+  }
+
+  .home-status__short {
+    display: inline;
+  }
+
+  .exec-meta {
+    display: none;
+  }
+
+  .pane-content--console {
+    padding: 12px;
+  }
+
+  .ide-statusbar .statusbar__group:last-child .statusbar__item:nth-of-type(2),
+  .ide-statusbar .statusbar__group:last-child .statusbar__sep:first-of-type {
+    display: none;
+  }
+}
+
+@media (max-width: 400px) {
+  .lang-picker__label {
+    display: none;
+  }
+
+  .lang-picker__trigger {
+    gap: 5px;
+    padding: 0 7px;
+  }
+
+  .btn-run {
+    padding: 0 9px;
+  }
+}
+
+@media (max-height: 540px) and (orientation: landscape) {
+  .ide-shell {
+    grid-template-rows: 42px minmax(0, 1fr) 22px;
+  }
+
+  .sidebar-backdrop,
+  .ide-sidebar {
+    top: 42px;
+    bottom: 22px;
+  }
+
+  .lang-picker__menu {
+    top: 46px;
+  }
+
+  .mobile-view-tabs {
+    padding: 4px 8px;
+  }
+
+  .console-empty {
+    min-height: 96px;
+    padding: 10px;
+  }
+
+  .console-empty__icon {
+    display: none;
+  }
+}
+
+@media (pointer: coarse) {
+  .icon-btn,
+  .pane-action-btn,
+  .field__icon-btn,
+  .stepper__btn {
+    min-width: 34px;
+    min-height: 34px;
+  }
+
+  .segmented__btn {
+    min-width: 34px;
+    height: 28px;
+  }
+
+  .btn-run,
+  .btn-leave,
+  .lang-picker__trigger {
+    height: 34px;
+  }
+}

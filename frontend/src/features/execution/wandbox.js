@@ -1,5 +1,5 @@
 import axios from "axios";
-import { getLanguageMeta } from "./constants";
+import { getLanguageMeta } from "../languages/catalog";
 
 const WANDBOX_URL = "https://wandbox.org/api/compile.json";
 
